@@ -5,21 +5,14 @@
 #         self.next = next
 class Solution(object):
     def swapPairs(self, head):
-        dummy = ListNode(0)
-        dummy.next = head
 
-        current = dummy
+        if not head or not head.next:
+            return head
 
-        while current.next and current.next.next:
+        first = head
+        second = head.next
 
-            first = current.next
-            second = current.next.next
+        first.next = self.swapPairs(second.next)
+        second.next = first
 
-            first.next = second.next
-            second.next = first
-            current.next = second
-
-            current = first
-
-        return dummy.next
-        
+        return second
