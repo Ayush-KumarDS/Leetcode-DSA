@@ -4,15 +4,12 @@ class Solution(object):
         :type nums: List[int]
         :rtype: None Do not return anything, modify nums in-place instead.
         """
-        n = len(nums)
-        i = 0
-
-        while i<n:
-            if nums[i] == 0:
-                for j in range (i,n-1):
-                    nums[j] = nums[j+1]
-                nums[n-1] = 0
-                n-=1
-            else:
-                i+=1
+        left = 0  # Tracks the position for the next non-zero element
+        
+        for right in range(len(nums)):
+            if nums[right] != 0:
+                # Swap the non-zero element with the element at the 'left' pointer
+                nums[left], nums[right] = nums[right], nums[left]
+                left += 1
         return nums
+        
